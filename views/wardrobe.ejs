@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wardrobe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --bg:#0b0c10; --card:#15171c; --muted:#9aa3b2; --text:#e8edf5; --accent:#5ac8fa; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #0b0c10, #0f1217 40%, #0b0c10);
+      color: var(--text);
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    h1 { font-size: 28px; margin: 0; letter-spacing: .5px; }
+    .toolbar { display:flex; gap:8px; align-items:center; flex-wrap: wrap; }
+    input[type="search"] {
+      padding: 10px 12px; border: 1px solid #2a2f39; border-radius: 12px; background:#0f131a; color: var(--text);
+      min-width: 220px; outline: none;
+    }
+    select {
+      padding: 10px 12px; border: 1px solid #2a2f39; border-radius: 12px; background:#0f131a; color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (min-width: 600px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .card {
+      background: linear-gradient(180deg, #141821, #11151d 60%, #0f141c);
+      border: 1px solid #1e2430;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0,0,0,.35);
+      display: flex; flex-direction: column;
+    }
+    .imgwrap {
+      aspect-ratio: 4/3; background: #0d1117; position: relative; overflow: hidden;
+    }
+    .imgwrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .3s ease;
+    }
+    .card:hover .imgwrap img { transform: scale(1.04); }
+    .badge {
+      position: absolute; top: 10px; left: 10px; background: rgba(90,200,250,.12); color: var(--accent);
+      border: 1px solid rgba(90,200,250,.35); padding: 6px 10px; border-radius: 999px; font-size: 12px; backdrop-filter: blur(6px);
+    }
+    .content { padding: 14px 14px 6px 14px; display:flex; flex-direction:column; gap:6px; }
+    .title { font-weight: 600; font-size: 16px; line-height: 1.25; }
+    .meta { color: var(--muted); font-size: 13px; display:flex; gap:10px; flex-wrap: wrap; }
+    .price { margin-top: 6px; font-weight: 600; }
+    .actions {
+      display:flex; gap:8px; padding: 12px 14px 16px; margin-top: auto;
+    }
+    .btn {
+      appearance: none; border: 1px solid #2a2f39; background:#0f131a; color: var(--text);
+      padding: 8px 12px; border-radius: 12px; cursor: pointer; transition: .2s ease; text-decoration: none; font-size: 14px;
+    }
+    .btn:hover { border-color:#3a4251; transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #041014; border-color: transparent; }
+    .empty {
+      text-align:center; padding: 60px 16px; border: 1px dashed #2a2f39; border-radius: 16px; color: var(--muted);
+      background: linear-gradient(180deg, rgba(20,24,33,.35), rgba(15,19,26,.35));
+    }
+    .helper { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    form { margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Wardrobe</h1>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search by name, brand, color…" oninput="applyFilters()" />
+        <select id="typeFilter" onchange="applyFilters()">
+          <option value="">All Types</option>
+          <option value="top">Top</option>
+          <option value="bottom">Bottom</option>
+          <option value="dress">Dress</option>
+          <option value="outerwear">Outerwear</option>
+          <option value="footwear">Footwear</option>
+          <option value="accessory">Accessory</option>
+        </select>
+      </div>
+    </header>
+
+    <% if (!wardrobe || wardrobe.length === 0) { %>
+      <div class="empty">
+        <p>No items in your wardrobe yet.</p>
+        <p class="helper">Add some items to see them here in neat little cards.</p>
+      </div>
+    <% } else { %>
+      <div id="cards" class="grid">
+        <% wardrobe.forEach(function(item){ %>
+          <div class="card"
+               data-type="<%= (item.type || '').toString().toLowerCase() %>"
+               data-text="<%= ((item.name || item.title || '') + ' ' + (item.brand || '') + ' ' + (item.color || '') + ' ' + (item.size || '')).toString().toLowerCase() %>">
+
+            <div class="imgwrap">
+              <img
+                src="<%= item.imageUrl || item.photoUrl || '/images/placeholder.png' %>"
+                alt="<%= item.name || item.title || 'Wardrobe item' %>"
+                onerror="this.onerror=null;this.src='/images/placeholder.png';" />
+              <% if (item.type) { %><span class="badge"><%= item.type %></span><% } %>
+            </div>
+
+            <div class="content">
+              <div class="title"><%= item.name || item.title || 'Untitled Item' %></div>
+              <div class="meta">
+                <% if (item.brand) { %><span>Brand: <%= item.brand %></span><% } %>
+                <% if (item.color) { %><span>Color: <%= item.color %></span><% } %>
+                <% if (item.size)  { %><span>Size: <%= item.size %></span><% } %>
+                <% if (item.season){ %><span>Season: <%= item.season %></span><% } %>
+              </div>
+              <% if (item.price) { %><div class="price">₹ <%= item.price %></div><% } %>
+            </div>
+
+            <div class="actions">
+              <a class="btn" href="/wardrobe/<%= item.id || item._id %>">View</a>
+              <a class="btn" href="/wardrobe/<%= item.id || item._id %>/edit">Edit</a>
+              <form method="POST" action="/wardrobe/<%= item.id || item._id %>?_method=DELETE" onsubmit="return confirm('Delete this item?');">
+                <button type="submit" class="btn">Delete</button>
+              </form>
+              <form method="POST" action="/favourites">
+                <input type="hidden" name="itemId" value="<%= item.id || item._id %>" />
+                <button type="submit" class="btn primary">❤ Save</button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+
+  <script>
+    function applyFilters() {
+      const q = (document.getElementById('search').value || '').trim().toLowerCase();
+      const type = (document.getElementById('typeFilter').value || '').toLowerCase();
+      const cards = document.querySelectorAll('#cards .card');
+      cards.forEach(card => {
+        const matchesText = card.dataset.text.includes(q);
+        const matchesType = !type || card.dataset.type === type;
+        card.style.display = (matchesText && matchesType) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

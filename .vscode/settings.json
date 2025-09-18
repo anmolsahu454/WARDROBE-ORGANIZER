@@ -1,0 +1,4 @@
+{
+  "css.lint.vendorPrefix": "warning",
+  "css.lint.propertyIgnoredDueToDisplay": "ignore"
+}

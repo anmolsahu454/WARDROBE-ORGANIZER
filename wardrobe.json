@@ -1,0 +1,37 @@
+[
+  {
+    "id": 89919,
+    "type": "one-piece",
+    "color": "black",
+    "description": "its an embroided dress",
+    "imageUrl": "https://images.unsplash.com/photo-1612831188423-5b8e4e6e4d9e"
+  },
+  {
+    "id": 65260,
+    "type": "top",
+    "color": "red",
+    "description": "its a red top",
+    "imageUrl": "https://picsum.photos/seed/house1/1200/800"
+  },
+  {
+    "id": 3403,
+    "type": "accessories",
+    "color": "Green",
+    "description": "GoGo Mathews",
+    "imageUrl": "https://picsum.photos/seed/house1/1200/800"
+  },
+  {
+    "id": 38297,
+    "type": "top",
+    "color": "navy blue",
+    "description": "Gegi Heduud, Killu Janitor",
+    "imageUrl": "https://picsum.photos/seed/house1/1200/80"
+  },
+  {
+    "id": 31349,
+    "type": "top",
+    "color": "Super Black",
+    "description": "Bundle Janitor",
+    "imageUrl": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+  }
+]
