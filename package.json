@@ -10,9 +10,10 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "tailwind": "tailwindcss -i ./public/css/input.css -o ./public/css/output.css --watch",
-    "start": "nodemon app.js & npm run tailwind"
+    "start": "nodemon backend/app.js & npm run tailwind"
   },
   "dependencies": {
+    "cors": "^2.8.5",
     "ejs": "^3.1.10",
     "express": "^5.1.0"
   },
